@@ -232,7 +232,12 @@ function loadlib(plugin_path)
 		else
 			package.cpath = package.cpath .. ";?.dylib"
 		end
-		libdmi = package.loadlib(app.fs.joinPath(plugin_path, DMI_LIB), "luaopen_dmi_module")()
+		local lib_path = app.fs.joinPath(plugin_path, DMI_LIB)
+		local loader, err = package.loadlib(lib_path, "luaopen_dmi_module")
+		if not loader then
+			error("Failed to load " .. lib_path .. "\n" .. tostring(err))
+		end
+		libdmi = loader()
 		general_check()
 	end
 end

@@ -3,8 +3,10 @@
 DIRECTION_NAMES = { "South", "North", "East", "West", "Southeast", "Southwest", "Northeast", "Northwest" }
 DIALOG_NAME = "DMI Editor"
 TEMP_NAME = "aseprite-dmi"
-LUA_LIB = app.fs.pathSeparator ~= "/" and "lua54" or nil
-DMI_LIB = app.fs.pathSeparator ~= "/" and "dmi" or "libdmi"
+local _is_windows = app.fs.pathSeparator ~= "/"
+local _is_linux = not _is_windows and app.fs.isDirectory("/proc")
+LUA_LIB = _is_windows and "lua54" or nil
+DMI_LIB = _is_windows and "dmi" or (_is_linux and "libdmi.so" or "libdmi.dylib")
 TEMP_DIR = app.fs.joinPath(app.fs.tempPath, TEMP_NAME)
 
 COMMON_STATE = {
